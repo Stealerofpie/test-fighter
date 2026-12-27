@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://bouvxrp4gfugj"]
+
+[ext_resource type="Script" uid="uid://c72kiv06h0gwl" path="res://Scripts/UI/SelectionHBox.cs" id="1_74qxa"]
+[ext_resource type="Script" uid="uid://bvww1wnvpjqgg" path="res://Scripts/UI/NewGameScreen.cs" id="1_ehpr5"]
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_y563w"]
+[ext_resource type="PackedScene" uid="uid://brggy1sj3sofn" path="res://Scenes/UI/character_select.tscn" id="3_xc4fs"]
+[ext_resource type="Texture2D" uid="uid://cjs0dne35542n" path="res://graphics/UI/MenuBG01.png" id="4_xc4fs"]
+[ext_resource type="PackedScene" uid="uid://diyf0sjlhw1gb" path="res://Scenes/UI/menu_panel_nine_patch.tscn" id="5_xc4fs"]
+
+[sub_resource type="Theme" id="Theme_xvx6h"]
+
+[node name="NewGameScreen" type="Control" unique_id=1588309013]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y563w")
+script = ExtResource("1_ehpr5")
+_levelSetupScene = ExtResource("3_xc4fs")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=649140065]
+position = Vector2(160, 90)
+texture = ExtResource("4_xc4fs")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1426549195]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="MenuPanelNinePatch" parent="MarginContainer" unique_id=675365772 instance=ExtResource("5_xc4fs")]
+layout_mode = 2
+
+[node name="MainContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2034079353]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_xvx6h")
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/MainContainer" unique_id=368026753]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 22
+text = "New Game"
+horizontal_alignment = 1
+
+[node name="WinsRequiredVBox" type="VBoxContainer" parent="MarginContainer/MainContainer" unique_id=1136539349]
+layout_mode = 2
+
+[node name="WinsRequiredLabel" type="Label" parent="MarginContainer/MainContainer/WinsRequiredVBox" unique_id=1513862975]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = "Wins required"
+
+[node name="WinsSelectionHBox" type="HBoxContainer" parent="MarginContainer/MainContainer/WinsRequiredVBox" unique_id=990225436 node_paths=PackedStringArray("_leftArrow", "_rightArrow", "ChoiceLabel")]
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("1_74qxa")
+_leftArrow = NodePath("LeftWinsLabel")
+_rightArrow = NodePath("RightWinsLabel")
+ChoiceLabel = NodePath("WinsLabel")
+ChoiceList = PackedStringArray("3", "4", "5")
+
+[node name="LeftWinsLabel" type="Label" parent="MarginContainer/MainContainer/WinsRequiredVBox/WinsSelectionHBox" unique_id=365317381]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = "<"
+
+[node name="WinsLabel" type="Label" parent="MarginContainer/MainContainer/WinsRequiredVBox/WinsSelectionHBox" unique_id=1638723434]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+
+[node name="RightWinsLabel" type="Label" parent="MarginContainer/MainContainer/WinsRequiredVBox/WinsSelectionHBox" unique_id=1486507463]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = ">"
+
+[node name="LevelSelectionVBox" type="VBoxContainer" parent="MarginContainer/MainContainer" unique_id=682812464]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/MainContainer/LevelSelectionVBox" unique_id=1990219639]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = "Level"
+
+[node name="LevelSelectionHBox" type="HBoxContainer" parent="MarginContainer/MainContainer/LevelSelectionVBox" unique_id=1265048655 node_paths=PackedStringArray("_leftArrow", "_rightArrow", "ChoiceLabel")]
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("1_74qxa")
+_leftArrow = NodePath("LeftLevelLabel")
+_rightArrow = NodePath("RightLevelLabel")
+ChoiceLabel = NodePath("LevelLabel")
+ChoiceList = PackedStringArray("Forest", "Canal", "Gutter")
+metadata/_custom_type_script = "uid://c72kiv06h0gwl"
+
+[node name="LeftLevelLabel" type="Label" parent="MarginContainer/MainContainer/LevelSelectionVBox/LevelSelectionHBox" unique_id=1653883880]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = "<"
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/MainContainer/LevelSelectionVBox/LevelSelectionHBox" unique_id=987739095]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+
+[node name="RightLevelLabel" type="Label" parent="MarginContainer/MainContainer/LevelSelectionVBox/LevelSelectionHBox" unique_id=1361538868]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = ">"
+
+[node name="Label" type="Label" parent="MarginContainer/MainContainer" unique_id=272150743]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press start to begin!"
+horizontal_alignment = 1

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bkv715tkywdtt"]
+
+[ext_resource type="Script" uid="uid://c46dsqtiuc6js" path="res://Scripts/Level/Platform.cs" id="1_mi635"]
+[ext_resource type="Texture2D" uid="uid://bkellp16dpn5m" path="res://graphics/World/LogPlatform.png" id="2_s8bxr"]
+[ext_resource type="Script" uid="uid://kci7to1d0u3" path="res://Scripts/Level/LedgeArea.cs" id="3_qi3uj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5fhm"]
+size = Vector2(3, 7)
+
+[node name="Platform" type="RigidBody2D" unique_id=1517484401]
+collision_layer = 2
+gravity_scale = 0.0
+freeze = true
+script = ExtResource("1_mi635")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=954122229]
+visible = false
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1396302927]
+texture_repeat = 2
+texture = ExtResource("2_s8bxr")
+
+[node name="LedgeAreaLeft" type="Area2D" parent="." unique_id=347830226 node_paths=PackedStringArray("LedgeMarker", "TargetMarker")]
+collision_layer = 2
+script = ExtResource("3_qi3uj")
+LedgeMarker = NodePath("LedgeMarker")
+TargetMarker = NodePath("TargetMarker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LedgeAreaLeft" unique_id=1064117071]
+visible = false
+position = Vector2(-14.5, -0.5)
+shape = SubResource("RectangleShape2D_f5fhm")
+
+[node name="LedgeMarker" type="Marker2D" parent="LedgeAreaLeft" unique_id=1590373796]
+visible = false
+position = Vector2(-15, -3)
+
+[node name="TargetMarker" type="Marker2D" parent="LedgeAreaLeft" unique_id=1940248142]
+visible = false
+position = Vector2(-12, -4)
+
+[node name="LedgeAreaRight" type="Area2D" parent="." unique_id=1221184685 node_paths=PackedStringArray("LedgeMarker", "TargetMarker")]
+collision_layer = 2
+script = ExtResource("3_qi3uj")
+LedgeMarker = NodePath("LedgeMarker")
+TargetMarker = NodePath("TargetMarker")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LedgeAreaRight" unique_id=1851552847]
+visible = false
+position = Vector2(14, -0.5)
+shape = SubResource("RectangleShape2D_f5fhm")
+
+[node name="LedgeMarker" type="Marker2D" parent="LedgeAreaRight" unique_id=1391400394]
+visible = false
+position = Vector2(15, -3)
+
+[node name="TargetMarker" type="Marker2D" parent="LedgeAreaRight" unique_id=783909118]
+visible = false
+position = Vector2(12, -4)

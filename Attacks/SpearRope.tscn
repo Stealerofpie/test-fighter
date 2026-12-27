@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dd88ql7or6tb5"]
+
+[ext_resource type="Texture2D" uid="uid://13rwys550avo" path="res://graphics/Abilities/HarpoonRope.png" id="1_e2flf"]
+
+[node name="SpearRope" type="Node2D" unique_id=1465620825]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417718134]
+texture = ExtResource("1_e2flf")

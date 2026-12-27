@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cfnjjyxp2j56u"]
+
+[ext_resource type="Script" uid="uid://ccqfg2fs73sbm" path="res://Scripts/UI/AddAbilityContainer.cs" id="1_62tnt"]
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_mnmci"]
+[ext_resource type="Texture2D" uid="uid://c4e1doo72ujiq" path="res://graphics/UI/MenuPanel.png" id="2_1yv12"]
+[ext_resource type="PackedScene" uid="uid://bepi20c6r0lqf" path="res://Scenes/UI/attack_selection_button.tscn" id="2_7f3ao"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jvfbi"]
+texture = ExtResource("2_1yv12")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 9.0
+
+[node name="AddAbilityContainer" type="PanelContainer" unique_id=913460352 node_paths=PackedStringArray("_vBox")]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_mnmci")
+theme_override_styles/panel = SubResource("StyleBoxTexture_jvfbi")
+script = ExtResource("1_62tnt")
+_vBox = NodePath("MarginContainer/VBoxContainer")
+_attackButton = ExtResource("2_7f3ao")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=143836749]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1838094023]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=190066811]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Add new ability"

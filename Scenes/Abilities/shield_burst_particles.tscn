@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ck4rp5mirqh7u"]
+
+[ext_resource type="Texture2D" uid="uid://ck7ul6elgf5ek" path="res://graphics/Pixel.png" id="1_qsgi8"]
+[ext_resource type="Script" uid="uid://c5muy0rycnf5m" path="res://Scripts/Effects/ShieldBurstParticles.cs" id="2_ijggd"]
+
+[node name="ShieldBurstParticles" type="CPUParticles2D" unique_id=1282595759]
+emitting = false
+amount = 100
+texture = ExtResource("1_qsgi8")
+lifetime = 0.6
+one_shot = true
+preprocess = 0.2
+explosiveness = 0.61
+emission_shape = 1
+emission_sphere_radius = 4.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+angular_velocity_max = 228.12
+orbit_velocity_max = 1.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.480011, 0.7385259, 0.8359375, 1)
+script = ExtResource("2_ijggd")
+
+[connection signal="finished" from="." to="." method="OnFinished"]

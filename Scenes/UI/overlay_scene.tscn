@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://6qf5erob6nx7"]
+
+[node name="OverlayLeft" type="ColorRect" unique_id=1408511387]
+color = Color(0, 0, 0, 0.7764706)

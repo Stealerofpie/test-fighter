@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://f35135vgoggg"
+path="res://.godot/imported/JumpLanding.wav-94ea723587e4dbee18ffc4cdc3a92599.sample"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Movement/JumpLanding.wav"
+dest_files=["res://.godot/imported/JumpLanding.wav-94ea723587e4dbee18ffc4cdc3a92599.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

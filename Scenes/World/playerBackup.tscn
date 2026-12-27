@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://dcpydcljw1lqy"]
+
+[ext_resource type="Script" uid="uid://c7wnum4gqk63w" path="res://Scripts/Player/Player.cs" id="1_pikmv"]
+[ext_resource type="PackedScene" uid="uid://cwo5dpqmqynng" path="res://Effects/blood_burst.tscn" id="2_ffmka"]
+[ext_resource type="PackedScene" uid="uid://ditab28x677s6" path="res://Scenes/Abilities/bullet.tscn" id="3_2hdjf"]
+[ext_resource type="PackedScene" uid="uid://d1gfhnbsdfs0b" path="res://Effects/jump_particles.tscn" id="4_qm40c"]
+[ext_resource type="PackedScene" uid="uid://dc2mknx7i7ui" path="res://Effects/smoke_cloud.tscn" id="5_7ycl6"]
+[ext_resource type="PackedScene" uid="uid://c1cj6vmy4wdo5" path="res://Scenes/Abilities/spear.tscn" id="6_7257d"]
+[ext_resource type="Script" uid="uid://bglvl0md650a6" path="res://Scripts/Player/PlayerCombat.cs" id="7_2v0c3"]
+[ext_resource type="Texture2D" uid="uid://ck7ul6elgf5ek" path="res://graphics/Pixel.png" id="8_8gher"]
+[ext_resource type="Script" uid="uid://cdpp637a24qk0" path="res://Scripts/Player/Hurtbox.cs" id="9_dkvnc"]
+[ext_resource type="Script" uid="uid://bfaikhahvfudc" path="res://Scripts/Player/Hitbox.cs" id="10_ay0er"]
+[ext_resource type="PackedScene" uid="uid://bo57q0hfrgrly" path="res://Effects/dash_particles.tscn" id="11_4j25e"]
+[ext_resource type="PackedScene" uid="uid://xegpb2oywh7b" path="res://Scenes/Abilities/bubble_shield.tscn" id="12_y8jee"]
+[ext_resource type="Script" uid="uid://4dwg1m7j3ylo" path="res://Scripts/Player/LedgeHitbox.cs" id="13_tuv5l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r56om"]
+size = Vector2(10, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hs0m"]
+resource_local_to_scene = true
+size = Vector2(4.75, 4.75)
+
+[sub_resource type="Curve" id="Curve_xvx6h"]
+_limits = [0.5, 1.5, 0.0, 1.5]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.7340425, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_op7ga"]
+offsets = PackedFloat32Array(0, 0.34567901, 0.5)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3hvu"]
+size = Vector2(6, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(10.25, 15.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urp6f"]
+size = Vector2(19, 10.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5fhm"]
+size = Vector2(9.75, 11.5)
+
+[node name="Player" type="CharacterBody2D" unique_id=30361877 node_paths=PackedStringArray("PlayerCombat", "_woundParticles", "_dashParticles", "FeetMarker", "_projectileParticles", "BubbleShield", "FlyingHBChargeEffect", "FlyingHBParticles", "ForcePushParticles")]
+collision_mask = 2
+script = ExtResource("1_pikmv")
+_bloodBurst = ExtResource("2_ffmka")
+_bullet = ExtResource("3_2hdjf")
+PlayerCombat = NodePath("Pivot/PlayerCombat")
+_woundParticles = NodePath("WoundEmitter")
+_dashParticles = NodePath("Pivot/DashParticles")
+_jumpParticles = ExtResource("4_qm40c")
+FeetMarker = NodePath("Pivot/FeetMarker")
+_projectileParticles = NodePath("Pivot/PlayerCombat/ProjectileParticles")
+BubbleShield = NodePath("Pivot/BubbleShield")
+FlyingHBChargeEffect = NodePath("Pivot/Effects/FlyingHBChargeEffect")
+FlyingHBParticles = NodePath("Pivot/Effects/FlyingHBParticles")
+SmokeCloud = ExtResource("5_7ycl6")
+ForcePushParticles = NodePath("Pivot/Effects/ForcePushParticles")
+SpearScene = ExtResource("6_7257d")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1245475148]
+
+[node name="PlayerCombat" type="Node2D" parent="Pivot" unique_id=228069416 node_paths=PackedStringArray("_hurtbox", "_hitbox")]
+visible = false
+script = ExtResource("7_2v0c3")
+_hurtbox = NodePath("Hurtbox")
+_hitbox = NodePath("Hitbox")
+
+[node name="ProjectileSpawnPoint" type="Marker2D" parent="Pivot/PlayerCombat" unique_id=1076453280]
+position = Vector2(-7, 1)
+
+[node name="ProjectileParticles" type="CPUParticles2D" parent="Pivot/PlayerCombat" unique_id=1274348031]
+position = Vector2(-7.25, 1)
+emitting = false
+amount = 100
+texture = ExtResource("8_8gher")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.75
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+
+[node name="Hurtbox" type="Area2D" parent="Pivot/PlayerCombat" unique_id=540071680 node_paths=PackedStringArray("_player")]
+collision_layer = 20
+script = ExtResource("9_dkvnc")
+_player = NodePath("../../..")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Pivot/PlayerCombat/Hurtbox" unique_id=985737869]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_r56om")
+disabled = true
+
+[node name="Hitbox" type="Area2D" parent="Pivot/PlayerCombat" unique_id=1289835776 node_paths=PackedStringArray("_player")]
+script = ExtResource("10_ay0er")
+_player = NodePath("../../..")
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Pivot/PlayerCombat/Hitbox" unique_id=332139665]
+position = Vector2(-7.875, 0.75)
+shape = SubResource("RectangleShape2D_2hs0m")
+disabled = true
+
+[node name="DashParticles" parent="Pivot" unique_id=989298906 instance=ExtResource("11_4j25e")]
+
+[node name="FeetMarker" type="Marker2D" parent="Pivot" unique_id=440361256]
+visible = false
+position = Vector2(0, 7.5)
+
+[node name="BubbleShield" parent="Pivot" unique_id=820714993 instance=ExtResource("12_y8jee")]
+visible = false
+
+[node name="Effects" type="Node2D" parent="Pivot" unique_id=1265915116]
+
+[node name="FlyingHBChargeEffect" type="CPUParticles2D" parent="Pivot/Effects" unique_id=2115620300]
+emitting = false
+amount = 30
+texture = ExtResource("8_8gher")
+emission_shape = 1
+emission_sphere_radius = 10.0
+gravity = Vector2(0, -100)
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+
+[node name="FlyingHBParticles" type="CPUParticles2D" parent="Pivot/Effects" unique_id=1465347994]
+emitting = false
+amount = 50
+texture = ExtResource("8_8gher")
+lifetime = 0.2
+emission_shape = 1
+emission_sphere_radius = 5.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 25.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+
+[node name="ForcePushParticles" type="CPUParticles2D" parent="Pivot/Effects" unique_id=1435953327]
+position = Vector2(-4.75, 1)
+emitting = false
+amount = 100
+texture = ExtResource("8_8gher")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.5
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(-1, -0.5)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_xvx6h")
+color_ramp = SubResource("Gradient_op7ga")
+
+[node name="LedgeHitbox" type="Area2D" parent="Pivot" unique_id=1961069620 node_paths=PackedStringArray("_player", "_grabPoint", "_feetMarker")]
+collision_mask = 2
+script = ExtResource("13_tuv5l")
+_player = NodePath("../..")
+_grabPoint = NodePath("GrabPoint")
+_feetMarker = NodePath("../FeetMarker")
+
+[node name="LedgeHitShape" type="CollisionShape2D" parent="Pivot/LedgeHitbox" unique_id=1363117080]
+position = Vector2(-4, 2)
+shape = SubResource("RectangleShape2D_i3hvu")
+disabled = true
+
+[node name="GrabPoint" type="Marker2D" parent="Pivot/LedgeHitbox" unique_id=956605256]
+position = Vector2(-7, -1)
+
+[node name="CollisionShapeStanding" type="CollisionShape2D" parent="." unique_id=1572285627]
+visible = false
+position = Vector2(-0.5, -0.25)
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="CollisionShapeProne" type="CollisionShape2D" parent="." unique_id=1854002406]
+visible = false
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_urp6f")
+disabled = true
+
+[node name="CollisionShapeCrouch" type="CollisionShape2D" parent="." unique_id=1184595651]
+visible = false
+position = Vector2(-0.625, 2)
+shape = SubResource("RectangleShape2D_f5fhm")
+
+[node name="CooldownA" type="Timer" parent="." unique_id=1335039895]
+one_shot = true
+
+[node name="CooldownX" type="Timer" parent="." unique_id=1000047492]
+one_shot = true
+
+[node name="CooldownY" type="Timer" parent="." unique_id=2134811908]
+one_shot = true
+
+[node name="CooldownB" type="Timer" parent="." unique_id=880811253]
+one_shot = true
+
+[node name="CooldownGlobal" type="Timer" parent="." unique_id=1414241324]
+wait_time = 0.5
+one_shot = true
+
+[node name="RecoveryTimer" type="Timer" parent="." unique_id=701303385]
+one_shot = true
+
+[node name="HitTimer" type="Timer" parent="." unique_id=1860857611]
+wait_time = 3.0
+one_shot = true
+
+[node name="WoundEmitter" type="CPUParticles2D" parent="." unique_id=1941651787]
+emitting = false
+amount = 80
+texture = ExtResource("8_8gher")
+explosiveness = 0.7
+emission_shape = 5
+emission_points = PackedVector2Array(-2, 0, 2, 0)
+emission_normals = PackedVector2Array(-3, -2, 3, -2)
+emission_colors = PackedColorArray()
+spread = 10.0
+gravity = Vector2(0, 400)
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+color = Color(0.8312989, 0.037349343, 0, 1)
+
+[connection signal="timeout" from="HitTimer" to="." method="HitTimerTimeout"]

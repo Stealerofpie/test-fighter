@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://cigjxqfktxcoe"]
+
+[ext_resource type="Script" uid="uid://dq061s672wlmk" path="res://Scripts/UI/MainMenu.cs" id="1_06t4h"]
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_jix8l"]
+[ext_resource type="PackedScene" uid="uid://bouvxrp4gfugj" path="res://Scenes/UI/new_game_screen.tscn" id="2_fu7sn"]
+[ext_resource type="StyleBox" uid="uid://bl80fu8sji0p1" path="res://graphics/Themes/MenuButtonStyleBox.tres" id="4_glbon"]
+[ext_resource type="Texture2D" uid="uid://cjs0dne35542n" path="res://graphics/UI/MenuBG01.png" id="4_mrfpk"]
+[ext_resource type="Texture2D" uid="uid://b1l6sp5nxju" path="res://graphics/UI/TitleText.png" id="5_gih0s"]
+[ext_resource type="Texture2D" uid="uid://c6f40le07lobx" path="res://graphics/UI/MenuButton.png" id="6_4pqbp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jld5f"]
+atlas = ExtResource("6_4pqbp")
+region = Rect2(0, 20, 66, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bntqj"]
+texture = SubResource("AtlasTexture_jld5f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bntqj"]
+atlas = ExtResource("6_4pqbp")
+region = Rect2(0, 20, 66, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pthpy"]
+texture = SubResource("AtlasTexture_bntqj")
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_fu7sn"]
+button_index = 6
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_fu7sn"]
+events = [SubResource("InputEventJoypadButton_fu7sn")]
+
+[node name="MainMenu" type="Control" unique_id=12736096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jix8l")
+script = ExtResource("1_06t4h")
+_startLevel = ExtResource("2_fu7sn")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1666457565]
+texture = ExtResource("4_mrfpk")
+offset = Vector2(160, 90)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1284385506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=84577941]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="TitleText" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=359134474]
+layout_mode = 2
+texture = ExtResource("5_gih0s")
+stretch_mode = 3
+
+[node name="Spacer" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1508334544]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=901025504]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath("../SettingsButton")
+theme_override_colors/font_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_focus_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_colors/font_pressed_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_hover_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_glbon")
+theme_override_styles/pressed = ExtResource("4_glbon")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bntqj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pthpy")
+shortcut = SubResource("Shortcut_fu7sn")
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=103544764]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../ExitButton")
+theme_override_colors/font_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_focus_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_colors/font_pressed_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_hover_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_styles/normal = ExtResource("4_glbon")
+theme_override_styles/pressed = ExtResource("4_glbon")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bntqj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pthpy")
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1561502971]
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "Exit the game"
+focus_neighbor_top = NodePath("../SettingsButton")
+focus_neighbor_bottom = NodePath("../StartButton")
+theme_override_colors/font_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_focus_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_colors/font_pressed_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_hover_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_styles/normal = ExtResource("4_glbon")
+theme_override_styles/pressed = ExtResource("4_glbon")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bntqj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pthpy")
+text = "Exit"
+
+[node name="ExitButton2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2144854986]
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "Exit the game"
+focus_neighbor_top = NodePath("../SettingsButton")
+focus_neighbor_bottom = NodePath("../StartButton")
+theme_override_colors/font_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_focus_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_colors/font_pressed_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_hover_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_styles/normal = ExtResource("4_glbon")
+theme_override_styles/pressed = ExtResource("4_glbon")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bntqj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pthpy")
+text = "Music
+"
+
+[connection signal="button_up" from="MarginContainer/VBoxContainer/StartButton" to="." method="OnStartButtonUp"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/StartButton" to="." method="OnFocusChanged"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/SettingsButton" to="." method="OnFocusChanged"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SettingsButton" to="." method="OnSettingsButtonPressed"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/ExitButton" to="." method="OnFocusChanged"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ExitButton" to="." method="OnExitButtonPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ExitButton2" to="." method="OnPauseMusicButton"]

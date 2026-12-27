@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://b613ustr7mcgd"]
+
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_mwsax"]
+[ext_resource type="Script" uid="uid://bdqnj12181pbe" path="res://Scripts/UI/GameOverScreen.cs" id="1_ptf6f"]
+[ext_resource type="PackedScene" uid="uid://diyf0sjlhw1gb" path="res://Scenes/UI/menu_panel_nine_patch.tscn" id="3_bf5oo"]
+[ext_resource type="StyleBox" uid="uid://bl80fu8sji0p1" path="res://graphics/Themes/MenuButtonStyleBox.tres" id="4_ik0q5"]
+[ext_resource type="Texture2D" uid="uid://c6f40le07lobx" path="res://graphics/UI/MenuButton.png" id="5_ksap3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik0q5"]
+atlas = ExtResource("5_ksap3")
+region = Rect2(0, 20, 66, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bntqj"]
+texture = SubResource("AtlasTexture_ik0q5")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksap3"]
+atlas = ExtResource("5_ksap3")
+region = Rect2(0, 20, 66, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pthpy"]
+texture = SubResource("AtlasTexture_ksap3")
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[node name="GameOverScreen" type="Control" unique_id=2133238962 node_paths=PackedStringArray("_playerWinsLabel", "_replayButton", "_P1WinCountLabel", "_P2WinCountLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mwsax")
+script = ExtResource("1_ptf6f")
+_playerWinsLabel = NodePath("MarginContainer/HBoxContainer/CentreVBox/PlayerWinsLabel")
+_replayButton = NodePath("MarginContainer/HBoxContainer/CentreVBox/Button")
+_startLevel = "res://Scenes/UI/level_setup.tscn"
+_endGameScreen = "res://Scenes/UI/end_game_screen.tscn"
+_P1WinCountLabel = NodePath("MarginContainer/HBoxContainer/P1VBox/P1WinCountLabel")
+_P2WinCountLabel = NodePath("MarginContainer/HBoxContainer/P2VBox/P2WinCountLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=93246305]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1948388632]
+layout_mode = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.63529414)
+
+[node name="MenuPanelNinePatch" parent="MarginContainer" unique_id=675365772 instance=ExtResource("3_bf5oo")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=179668156]
+layout_mode = 2
+
+[node name="P1VBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=108618091]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+alignment = 1
+
+[node name="P1WinsLabel" type="Label" parent="MarginContainer/HBoxContainer/P1VBox" unique_id=964477139]
+layout_mode = 2
+text = "Player one:"
+
+[node name="P1WinCountLabel" type="Label" parent="MarginContainer/HBoxContainer/P1VBox" unique_id=489491787]
+layout_mode = 2
+text = "0 wins"
+
+[node name="CentreVBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=432713683]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PlayerWinsLabel" type="Label" parent="MarginContainer/HBoxContainer/CentreVBox" unique_id=1209070671]
+layout_mode = 2
+text = "Player wins!"
+
+[node name="PlayAgainLabel" type="Label" parent="MarginContainer/HBoxContainer/CentreVBox" unique_id=2091453393]
+layout_mode = 2
+text = "Play again?"
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/CentreVBox" unique_id=1593673877]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_focus_color = Color(0.9019608, 0.6117647, 0.4117647, 1)
+theme_override_colors/font_pressed_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_colors/font_hover_color = Color(0.7490196, 0.43529412, 0.2901961, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_ik0q5")
+theme_override_styles/pressed = ExtResource("4_ik0q5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bntqj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pthpy")
+text = "Play"
+icon_alignment = 1
+
+[node name="P2VBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1683243750]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+alignment = 1
+
+[node name="P2WinsLabel" type="Label" parent="MarginContainer/HBoxContainer/P2VBox" unique_id=295595656]
+layout_mode = 2
+text = "Player two:"
+
+[node name="P2WinCountLabel" type="Label" parent="MarginContainer/HBoxContainer/P2VBox" unique_id=1204240497]
+layout_mode = 2
+text = "0 wins"
+
+[connection signal="button_up" from="MarginContainer/HBoxContainer/CentreVBox/Button" to="." method="OnPlayButtonPressed"]

@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://cfycmr1yj2cjd"]
+
+[ext_resource type="Script" uid="uid://nvssnc42xt8j" path="res://Scripts/UI/LeftCentreContainer.cs" id="1_fgquf"]
+[ext_resource type="Script" uid="uid://ca13esyjbmm8t" path="res://Scripts/UI/AbilityVbox.cs" id="1_it0sh"]
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_jiwtc"]
+[ext_resource type="Script" uid="uid://cuj7bceypd6ee" path="res://Scripts/UI/VBoxLeft.cs" id="2_16dlw"]
+[ext_resource type="PackedScene" uid="uid://cfnjjyxp2j56u" path="res://Scenes/UI/add_ability_container.tscn" id="2_it0sh"]
+[ext_resource type="PackedScene" uid="uid://bepi20c6r0lqf" path="res://Scenes/UI/attack_selection_button.tscn" id="4_16dlw"]
+[ext_resource type="PackedScene" uid="uid://xp8uk5jnbxro" path="res://Scenes/World/worldV2.tscn" id="5_it0sh"]
+[ext_resource type="Script" uid="uid://dssa2lgwxaqi6" path="res://Scripts/UI/ControllerContainer.cs" id="6_mri0t"]
+[ext_resource type="Texture2D" uid="uid://e22sex54dsff" path="res://graphics/ControllerButtons.png" id="7_1mog4"]
+
+[node name="VBoxContainerLeft" type="VBoxContainer" unique_id=1281488313 node_paths=PackedStringArray("_playerLabel", "_centreContainer", "_controllerContainer", "_categoryLabel")]
+offset_right = 120.0
+offset_bottom = 72.0
+theme = ExtResource("1_jiwtc")
+theme_override_constants/separation = 0
+script = ExtResource("1_it0sh")
+PlayerName = "Player 1"
+_playerLabel = NodePath("PlayerLabel")
+_centreContainer = NodePath("ScrollContainer/LeftCentreContainer")
+_controllerContainer = NodePath("ControllerContainer")
+_addAbilityScene = ExtResource("2_it0sh")
+_categoryLabel = NodePath("AttackTypeLabel")
+
+[node name="PlayerLabel" type="Label" parent="." unique_id=2064204499]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Player name"
+
+[node name="AssignLabel" type="Label" parent="." unique_id=1258751477]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Assign your attacks"
+
+[node name="AttackTypeLabel" type="Label" parent="." unique_id=556816713]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Melee"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1827321257]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LeftCentreContainer" type="CenterContainer" parent="ScrollContainer" unique_id=1309183743]
+layout_mode = 2
+size_flags_horizontal = 6
+script = ExtResource("1_fgquf")
+
+[node name="VBoxMelee" type="VBoxContainer" parent="ScrollContainer/LeftCentreContainer" unique_id=955293082 node_paths=PackedStringArray("_scrollContainer")]
+layout_mode = 2
+theme_override_constants/separation = 2
+script = ExtResource("2_16dlw")
+_gameScene = ExtResource("5_it0sh")
+_scrollContainer = NodePath("../..")
+_attackButton = ExtResource("4_16dlw")
+
+[node name="VBoxRanged" type="VBoxContainer" parent="ScrollContainer/LeftCentreContainer" unique_id=2146236260 node_paths=PackedStringArray("_scrollContainer")]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+script = ExtResource("2_16dlw")
+_boxType = 1
+_gameScene = ExtResource("5_it0sh")
+_scrollContainer = NodePath("../..")
+_attackButton = ExtResource("4_16dlw")
+
+[node name="VBoxMovement" type="VBoxContainer" parent="ScrollContainer/LeftCentreContainer" unique_id=299899520 node_paths=PackedStringArray("_scrollContainer")]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+script = ExtResource("2_16dlw")
+_boxType = 2
+_gameScene = ExtResource("5_it0sh")
+_scrollContainer = NodePath("../..")
+_attackButton = ExtResource("4_16dlw")
+
+[node name="VBoxAbility" type="VBoxContainer" parent="ScrollContainer/LeftCentreContainer" unique_id=1106667696 node_paths=PackedStringArray("_scrollContainer")]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+script = ExtResource("2_16dlw")
+_boxType = 3
+_gameScene = ExtResource("5_it0sh")
+_scrollContainer = NodePath("../..")
+_attackButton = ExtResource("4_16dlw")
+
+[node name="ControllerContainer" type="MarginContainer" parent="." unique_id=1333073863]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("6_mri0t")
+
+[node name="ControllerButtons" type="Sprite2D" parent="ControllerContainer" unique_id=319499328]
+texture = ExtResource("7_1mog4")
+centered = false
+hframes = 5
+
+[node name="ControllerTop" type="Sprite2D" parent="ControllerContainer" unique_id=688940438]
+visible = false
+texture = ExtResource("7_1mog4")
+centered = false
+hframes = 5
+frame = 1
+
+[node name="ControllerRight" type="Sprite2D" parent="ControllerContainer" unique_id=117960464]
+visible = false
+texture = ExtResource("7_1mog4")
+centered = false
+hframes = 5
+frame = 2
+
+[node name="ControllerBottom" type="Sprite2D" parent="ControllerContainer" unique_id=1622276853]
+texture = ExtResource("7_1mog4")
+centered = false
+hframes = 5
+frame = 3
+
+[node name="ControllerLeft" type="Sprite2D" parent="ControllerContainer" unique_id=53478640]
+visible = false
+texture = ExtResource("7_1mog4")
+centered = false
+hframes = 5
+frame = 4

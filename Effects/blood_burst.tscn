@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cwo5dpqmqynng"]
+
+[ext_resource type="Texture2D" uid="uid://ck7ul6elgf5ek" path="res://graphics/Pixel.png" id="1_wpijc"]
+[ext_resource type="Script" uid="uid://x2vrwghyxv1n" path="res://Effects/BloodBurst.cs" id="2_jyfa3"]
+
+[sub_resource type="Curve" id="Curve_60amg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_alw3u"]
+curve = SubResource("Curve_60amg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7xbe6"]
+particle_flag_disable_z = true
+spread = 30.0
+initial_velocity_min = 200.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 980, 0)
+scale_min = 3.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_alw3u")
+
+[node name="BloodBurst" type="GPUParticles2D" unique_id=1691839095]
+modulate = Color(0.85882354, 0.011764706, 0.13725491, 1)
+emitting = false
+amount = 40
+texture = ExtResource("1_wpijc")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_7xbe6")
+script = ExtResource("2_jyfa3")

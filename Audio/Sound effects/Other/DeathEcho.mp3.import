@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://butfy1wal5e5d"
+path="res://.godot/imported/DeathEcho.mp3-75f3df60c0a5bd7915c751352e8f835a.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Other/DeathEcho.mp3"
+dest_files=["res://.godot/imported/DeathEcho.mp3-75f3df60c0a5bd7915c751352e8f835a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

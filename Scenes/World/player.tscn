@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://hwhx7olil7wp"]
+
+[ext_resource type="Script" uid="uid://c7wnum4gqk63w" path="res://Scripts/Player/Player.cs" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://cwo5dpqmqynng" path="res://Effects/blood_burst.tscn" id="2_1jxqw"]
+[ext_resource type="PackedScene" uid="uid://ditab28x677s6" path="res://Scenes/Abilities/bullet.tscn" id="3_dw050"]
+[ext_resource type="PackedScene" uid="uid://d1gfhnbsdfs0b" path="res://Effects/jump_particles.tscn" id="4_nvl01"]
+[ext_resource type="PackedScene" uid="uid://dc2mknx7i7ui" path="res://Effects/smoke_cloud.tscn" id="5_u1c27"]
+[ext_resource type="PackedScene" uid="uid://c1cj6vmy4wdo5" path="res://Scenes/Abilities/spear.tscn" id="6_pylmc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(10.25, 15.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urp6f"]
+size = Vector2(19, 10.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5fhm"]
+size = Vector2(9.75, 11.5)
+
+[node name="Player" type="CharacterBody2D" unique_id=30361877]
+collision_mask = 2
+script = ExtResource("1_onrkg")
+_bloodBurst = ExtResource("2_1jxqw")
+_bullet = ExtResource("3_dw050")
+_jumpParticles = ExtResource("4_nvl01")
+SmokeCloud = ExtResource("5_u1c27")
+SpearScene = ExtResource("6_pylmc")
+
+[node name="CollisionShapeStanding" type="CollisionShape2D" parent="." unique_id=1572285627]
+visible = false
+position = Vector2(-0.5, -0.25)
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="CollisionShapeProne" type="CollisionShape2D" parent="." unique_id=1854002406]
+visible = false
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_urp6f")
+disabled = true
+
+[node name="CollisionShapeCrouch" type="CollisionShape2D" parent="." unique_id=1184595651]
+visible = false
+position = Vector2(-0.625, 2)
+shape = SubResource("RectangleShape2D_f5fhm")
+disabled = true
+
+[node name="CooldownA" type="Timer" parent="." unique_id=1335039895]
+one_shot = true
+
+[node name="CooldownX" type="Timer" parent="." unique_id=1000047492]
+one_shot = true
+
+[node name="CooldownY" type="Timer" parent="." unique_id=2134811908]
+one_shot = true
+
+[node name="CooldownB" type="Timer" parent="." unique_id=880811253]
+one_shot = true
+
+[node name="CooldownGlobal" type="Timer" parent="." unique_id=1414241324]
+wait_time = 0.5
+one_shot = true
+
+[node name="RecoveryTimer" type="Timer" parent="." unique_id=701303385]
+one_shot = true
+
+[node name="HitTimer" type="Timer" parent="." unique_id=1860857611]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="HitTimer" to="." method="HitTimerTimeout"]

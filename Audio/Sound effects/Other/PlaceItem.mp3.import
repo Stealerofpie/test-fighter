@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cbq10118ik0m7"
+path="res://.godot/imported/PlaceItem.mp3-720f1ad20f542bd9c6732152a1362be6.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Other/PlaceItem.mp3"
+dest_files=["res://.godot/imported/PlaceItem.mp3-720f1ad20f542bd9c6732152a1362be6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

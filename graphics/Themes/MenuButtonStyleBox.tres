@@ -1,0 +1,12 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bl80fu8sji0p1"]
+
+[ext_resource type="Texture2D" uid="uid://c6f40le07lobx" path="res://graphics/UI/MenuButton.png" id="1_pthpy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_153c7"]
+atlas = ExtResource("1_pthpy")
+region = Rect2(0, 0, 66, 20)
+
+[resource]
+texture = SubResource("AtlasTexture_153c7")
+expand_margin_left = 2.0
+expand_margin_right = 2.0

@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://ditab28x677s6"]
+
+[ext_resource type="Texture2D" uid="uid://bf3wooytapb2e" path="res://graphics/Bullet.png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://dnj3b5b1lh0ar" path="res://Scripts/Abilities/Bullet.cs" id="1_v8qja"]
+[ext_resource type="Script" uid="uid://c8pcq8hu7j854" path="res://Scripts/Abilities/BulletHitbox.cs" id="3_t4vbm"]
+[ext_resource type="Texture2D" uid="uid://ck7ul6elgf5ek" path="res://graphics/Pixel.png" id="4_2b2rl"]
+
+[sub_resource type="Animation" id="Animation_v8qja"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_v7oki")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_t4vbm"]
+resource_name = "moving"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_v7oki")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.20000002, 0.3, 0.40000004, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2b2rl"]
+_data = {
+&"RESET": SubResource("Animation_v8qja"),
+&"moving": SubResource("Animation_t4vbm")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvx6h"]
+radius = 4.0
+
+[node name="Bullet" type="Node2D" unique_id=284542165]
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=509472670]
+texture = ExtResource("1_v7oki")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=776231302]
+libraries/ = SubResource("AnimationLibrary_2b2rl")
+autoplay = &"moving"
+
+[node name="BulletHitbox" type="Area2D" parent="." unique_id=1091492144 node_paths=PackedStringArray("_bullet")]
+collision_layer = 64
+collision_mask = 21
+script = ExtResource("3_t4vbm")
+_bullet = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=1567415389]
+shape = SubResource("CircleShape2D_xvx6h")
+
+[node name="ProjectileParticles" type="CPUParticles2D" parent="." unique_id=275955954]
+amount = 50
+texture = ExtResource("4_2b2rl")
+lifetime = 0.2
+emission_shape = 1
+emission_sphere_radius = 5.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 25.0

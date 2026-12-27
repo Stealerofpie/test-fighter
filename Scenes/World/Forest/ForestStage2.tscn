@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c8imp5joyi1fn"]
+
+[ext_resource type="PackedScene" uid="uid://bkv715tkywdtt" path="res://Scenes/World/platform.tscn" id="1_b4o8k"]
+
+[node name="ForestLevel02" type="Node2D" unique_id=1113262107]
+
+[node name="Platform" parent="." unique_id=1517484401 instance=ExtResource("1_b4o8k")]
+position = Vector2(16, 152)
+
+[node name="Platform2" parent="." unique_id=988023877 instance=ExtResource("1_b4o8k")]
+position = Vector2(50, 175)
+
+[node name="Platform24" parent="." unique_id=1312887520 instance=ExtResource("1_b4o8k")]
+position = Vector2(35, 164)
+rotation = 1.5707964
+
+[node name="Platform3" parent="." unique_id=312781468 instance=ExtResource("1_b4o8k")]
+position = Vector2(88, 126)
+
+[node name="Platform4" parent="." unique_id=1223584248 instance=ExtResource("1_b4o8k")]
+position = Vector2(81, 175)
+
+[node name="Platform5" parent="." unique_id=687241473 instance=ExtResource("1_b4o8k")]
+position = Vector2(113, 175)
+
+[node name="Platform6" parent="." unique_id=233788643 instance=ExtResource("1_b4o8k")]
+position = Vector2(145, 175)
+
+[node name="Platform7" parent="." unique_id=523341058 instance=ExtResource("1_b4o8k")]
+position = Vector2(177, 175)
+
+[node name="Platform8" parent="." unique_id=58914504 instance=ExtResource("1_b4o8k")]
+position = Vector2(209, 175)
+
+[node name="Platform9" parent="." unique_id=1217748527 instance=ExtResource("1_b4o8k")]
+position = Vector2(121, 126)
+
+[node name="Platform10" parent="." unique_id=1610881354 instance=ExtResource("1_b4o8k")]
+position = Vector2(272, 175)
+
+[node name="Platform11" parent="." unique_id=560927605 instance=ExtResource("1_b4o8k")]
+position = Vector2(173, 106)
+
+[node name="Platform12" parent="." unique_id=618036080 instance=ExtResource("1_b4o8k")]
+position = Vector2(255, 123)
+
+[node name="Platform13" parent="." unique_id=277686845 instance=ExtResource("1_b4o8k")]
+position = Vector2(299, 96)
+
+[node name="Platform14" parent="." unique_id=460254450 instance=ExtResource("1_b4o8k")]
+position = Vector2(258, 64)
+
+[node name="Platform15" parent="." unique_id=1931431592 instance=ExtResource("1_b4o8k")]
+position = Vector2(49, 89)
+
+[node name="Platform16" parent="." unique_id=231572184 instance=ExtResource("1_b4o8k")]
+position = Vector2(16, 89)
+
+[node name="Platform17" parent="." unique_id=397245261 instance=ExtResource("1_b4o8k")]
+position = Vector2(241, 175)
+
+[node name="Platform18" parent="." unique_id=736631677 instance=ExtResource("1_b4o8k")]
+position = Vector2(157, 61)
+
+[node name="Platform19" parent="." unique_id=146712199 instance=ExtResource("1_b4o8k")]
+position = Vector2(189, 61)
+
+[node name="Platform20" parent="." unique_id=732141447 instance=ExtResource("1_b4o8k")]
+position = Vector2(304, 151)
+
+[node name="Platform21" parent="." unique_id=1323195621 instance=ExtResource("1_b4o8k")]
+position = Vector2(284, 163)
+rotation = 1.5707964
+
+[node name="Platform22" parent="." unique_id=1095200281 instance=ExtResource("1_b4o8k")]
+position = Vector2(300, 39)
+
+[node name="Platform23" parent="." unique_id=804029420 instance=ExtResource("1_b4o8k")]
+position = Vector2(98, 38)
+
+[node name="PlayerOneMarker" type="Marker2D" parent="." unique_id=286256237]
+position = Vector2(17, 122)
+
+[node name="PlayerTwoMarker" type="Marker2D" parent="." unique_id=980037047]
+position = Vector2(195, 147)

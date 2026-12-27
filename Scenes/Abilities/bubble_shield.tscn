@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://xegpb2oywh7b"]
+
+[ext_resource type="Texture2D" uid="uid://m0p5qv3d8wde" path="res://graphics/Abilities/BubbleShield.png" id="1_dlj34"]
+[ext_resource type="Script" uid="uid://br4pwpbpm7mbx" path="res://Scripts/Effects/BubbleShield.cs" id="1_gwyou"]
+[ext_resource type="Texture2D" uid="uid://ck7ul6elgf5ek" path="res://graphics/Pixel.png" id="1_yw563"]
+[ext_resource type="PackedScene" uid="uid://ck4rp5mirqh7u" path="res://Scenes/Abilities/shield_burst_particles.tscn" id="2_ka5y8"]
+
+[node name="BubbleShield" type="Node2D" unique_id=820714993 node_paths=PackedStringArray("_emissionParticles")]
+script = ExtResource("1_gwyou")
+_shieldBurstParticles = ExtResource("2_ka5y8")
+_emissionParticles = NodePath("EmissionParticles")
+
+[node name="EmissionParticles" type="CPUParticles2D" parent="." unique_id=1271094936]
+amount = 20
+texture = ExtResource("1_yw563")
+lifetime = 0.5
+emission_shape = 1
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector2(0, 0)
+linear_accel_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.32673645, 0.33853996, 0.62890625, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=488373713]
+texture = ExtResource("1_dlj34")

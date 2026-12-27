@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://c8ski3ih6or77"]
+
+[ext_resource type="FontVariation" uid="uid://dob1fej2p1s3n" path="res://graphics/Fonts/pixelFontSpaced.tres" id="1_61aj4"]
+
+[resource]
+default_font = ExtResource("1_61aj4")
+default_font_size = 10
+Label/colors/font_color = Color(0.9019608, 0.6117647, 0.4117647, 1)

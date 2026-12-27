@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bny7gvl6wmqch"]
+
+[ext_resource type="Script" uid="uid://1xkew8ug7yjo" path="res://Scripts/UI/CharacterSelectVBox.cs" id="1_nm3k3"]
+[ext_resource type="Resource" uid="uid://dm4f3cuxt4dq6" path="res://Scenes/World/Characters/Tardigrade/TardigradeCharacterData.tres" id="2_4w8xd"]
+[ext_resource type="Resource" uid="uid://h3lpaphrw2nq" path="res://Scenes/World/Characters/Hydra/HydraCharacterData.tres" id="3_oeqn1"]
+[ext_resource type="PackedScene" uid="uid://c0v2fsenccreu" path="res://Scenes/UI/level_setup.tscn" id="4_fjc6o"]
+
+[node name="CharacterSelectVBox" type="VBoxContainer" unique_id=1469666972 node_paths=PackedStringArray("_labelLeft", "_labelName", "_labelRight", "_textureRectPortrait")]
+script = ExtResource("1_nm3k3")
+CharacterList = Array[Object]([ExtResource("2_4w8xd"), ExtResource("3_oeqn1")])
+_labelLeft = NodePath("HBoxContainer/LabelLeft")
+_labelName = NodePath("HBoxContainer/LabelName")
+_labelRight = NodePath("HBoxContainer/LabelRight")
+_textureRectPortrait = NodePath("TextureRectPortrait")
+_gameScene = ExtResource("4_fjc6o")
+
+[node name="LabelTitle" type="Label" parent="." unique_id=2027418199]
+layout_mode = 2
+text = "Choose character"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=551340244]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LabelLeft" type="Label" parent="HBoxContainer" unique_id=634093871]
+layout_mode = 2
+text = "<"
+
+[node name="LabelName" type="Label" parent="HBoxContainer" unique_id=281216476]
+layout_mode = 2
+text = "Name"
+
+[node name="LabelRight" type="Label" parent="HBoxContainer" unique_id=1263684313]
+layout_mode = 2
+text = ">"
+
+[node name="TextureRectPortrait" type="TextureRect" parent="." unique_id=1101761305]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

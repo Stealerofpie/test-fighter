@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bhy4diucwcidx"]
+
+[ext_resource type="Texture2D" uid="uid://b4xv7n5reh6qv" path="res://graphics/Abilities/Spear.png" id="1_sio7f"]
+[ext_resource type="Script" uid="uid://dn43qts7k4wjs" path="res://Scripts/Abilities/Harpoon.cs" id="1_y6j3f"]
+[ext_resource type="Texture2D" uid="uid://13rwys550avo" path="res://graphics/Abilities/HarpoonRope.png" id="2_r1pmg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r56om"]
+resource_local_to_scene = true
+size = Vector2(16.400002, 3.1999998)
+
+[node name="Harpoon" type="Node2D" unique_id=432259213 node_paths=PackedStringArray("_ropeMarker", "_area2D")]
+script = ExtResource("1_y6j3f")
+_ropeTexture = ExtResource("2_r1pmg")
+_ropeMarker = NodePath("Pivot/RopeMarker")
+_area2D = NodePath("Pivot/Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=633575822]
+texture = ExtResource("1_sio7f")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=966217604]
+
+[node name="Area2D" type="Area2D" parent="Pivot" unique_id=1715481681]
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 40
+collision_mask = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Area2D" unique_id=1415240673]
+position = Vector2(0.20000006, 0.40000004)
+shape = SubResource("RectangleShape2D_r56om")
+
+[node name="RopeMarker" type="Marker2D" parent="Pivot" unique_id=35739313]
+position = Vector2(7.9999995, 0.39999998)

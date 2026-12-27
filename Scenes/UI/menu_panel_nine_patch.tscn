@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://diyf0sjlhw1gb"]
+
+[ext_resource type="Texture2D" uid="uid://c4e1doo72ujiq" path="res://graphics/UI/MenuPanel.png" id="1_f8gac"]
+
+[node name="MenuPanelNinePatch" type="NinePatchRect" unique_id=675365772]
+offset_right = 279.0
+offset_bottom = 108.0
+texture = ExtResource("1_f8gac")
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 9

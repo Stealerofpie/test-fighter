@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://xp8uk5jnbxro"]
+
+[ext_resource type="Script" uid="uid://d1wsw1jcqlpkw" path="res://Scripts/Level/Main.cs" id="1_3epke"]
+[ext_resource type="Texture2D" uid="uid://ckk14b53v0hi4" path="res://graphics/World/BackgroundField.png" id="2_pmx2r"]
+[ext_resource type="Texture2D" uid="uid://de2a81spsfnfp" path="res://graphics/World/Midground.png" id="4_pmx2r"]
+[ext_resource type="PackedScene" uid="uid://hwhx7olil7wp" path="res://Scenes/World/player.tscn" id="5_lnt8y"]
+[ext_resource type="PackedScene" uid="uid://bcvvg3uiiopse" path="res://Scenes/UI/hud.tscn" id="7_4uxfm"]
+[ext_resource type="Script" uid="uid://23vdjvul20qx" path="res://Scripts/Level/RoundManager.cs" id="9_lv6jb"]
+[ext_resource type="Script" uid="uid://cld38sxqlxipm" path="res://Scripts/Debugging/FPSLabel.cs" id="10_3nepm"]
+[ext_resource type="PackedScene" uid="uid://b613ustr7mcgd" path="res://Scenes/UI/game_over_screen.tscn" id="11_itwca"]
+
+[node name="World" type="Node2D" unique_id=1349027732 node_paths=PackedStringArray("_roundManager")]
+script = ExtResource("1_3epke")
+_roundManager = NodePath("RoundManager")
+
+[node name="Background" type="Node2D" parent="." unique_id=1468768019]
+
+[node name="SkyCanvasLayer" type="CanvasLayer" parent="Background" unique_id=239939147]
+layer = -100
+
+[node name="Background" type="Sprite2D" parent="Background/SkyCanvasLayer" unique_id=1405320565]
+z_index = -100
+texture = ExtResource("2_pmx2r")
+offset = Vector2(160, 90)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/SkyCanvasLayer" unique_id=709417418]
+visible = false
+texture = ExtResource("4_pmx2r")
+offset = Vector2(160, 90)
+
+[node name="Stage" type="Node2D" parent="." unique_id=831020494]
+
+[node name="PlayerOne" parent="Stage" unique_id=30361877 node_paths=PackedStringArray("RoundManager", "HUD") groups=["CameraTargets"] instance=ExtResource("5_lnt8y")]
+position = Vector2(56, 19)
+RoundManager = NodePath("../../RoundManager")
+HUD = NodePath("../../HUDLayer/HUDLeft")
+
+[node name="PlayerTwo" parent="Stage" unique_id=1230736240 node_paths=PackedStringArray("RoundManager", "HUD") groups=["CameraTargets"] instance=ExtResource("5_lnt8y")]
+position = Vector2(256, 26)
+PlayerID = 1
+RoundManager = NodePath("../../RoundManager")
+HUD = NodePath("../../HUDLayer/HUDRight")
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1899978549]
+
+[node name="HUDLeft" parent="HUDLayer" unique_id=1486539859 node_paths=PackedStringArray("_player") instance=ExtResource("7_4uxfm")]
+_player = NodePath("../../Stage/PlayerOne")
+
+[node name="HUDRight" parent="HUDLayer" unique_id=1599776894 node_paths=PackedStringArray("_player") instance=ExtResource("7_4uxfm")]
+_inverted = true
+_player = NodePath("../../Stage/PlayerTwo")
+
+[node name="RoundManager" type="Node" parent="." unique_id=2068934798 node_paths=PackedStringArray("PlayerOne", "PlayerTwo", "_gameOverScreen")]
+script = ExtResource("9_lv6jb")
+PlayerOne = NodePath("../Stage/PlayerOne")
+PlayerTwo = NodePath("../Stage/PlayerTwo")
+_gameOverScreen = NodePath("../GameOverLayer/GameOverScreen")
+
+[node name="SlowmoTimer" type="Timer" parent="RoundManager" unique_id=950420104]
+wait_time = 3.0
+one_shot = true
+ignore_time_scale = true
+
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=691031746]
+
+[node name="FPSLabel" type="Label" parent="GameOverLayer" unique_id=2094608496]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -43.0
+offset_bottom = 16.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "FPS:"
+script = ExtResource("10_3nepm")
+
+[node name="GameOverScreen" parent="GameOverLayer" unique_id=2133238962 instance=ExtResource("11_itwca")]
+visible = false
+
+[connection signal="timeout" from="RoundManager/SlowmoTimer" to="RoundManager" method="OnSlowmoTimerTimeout"]

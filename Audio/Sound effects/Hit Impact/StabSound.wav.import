@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dkpw2d325np85"
+path="res://.godot/imported/StabSound.wav-5a21761bce74506e1f0e710d2f4db8f1.sample"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Hit Impact/StabSound.wav"
+dest_files=["res://.godot/imported/StabSound.wav-5a21761bce74506e1f0e710d2f4db8f1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

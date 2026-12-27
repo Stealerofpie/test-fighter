@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://dob1fej2p1s3n"]
+
+[ext_resource type="FontFile" uid="uid://bi7pm4f06vyd7" path="res://graphics/Fonts/minecraft.ttf" id="1_kms0w"]
+
+[resource]
+base_font = ExtResource("1_kms0w")
+spacing_glyph = 1

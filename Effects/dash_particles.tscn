@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bo57q0hfrgrly"]
+
+[ext_resource type="Texture2D" uid="uid://ck7ul6elgf5ek" path="res://graphics/Pixel.png" id="1_bc2ps"]
+
+[node name="DashParticles" type="CPUParticles2D" unique_id=989298906]
+emitting = false
+amount = 500
+texture = ExtResource("1_bc2ps")
+explosiveness = 0.5
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+color = Color(0.25, 0.25, 0.25, 1)

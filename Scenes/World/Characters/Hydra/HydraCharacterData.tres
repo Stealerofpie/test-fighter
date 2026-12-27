@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://h3lpaphrw2nq"]
+
+[ext_resource type="PackedScene" uid="uid://djqfhr1g4pcr8" path="res://Scenes/World/Characters/HairmanSpriteNode.tscn" id="1_s6tvo"]
+[ext_resource type="Script" uid="uid://cccb274wgw5w4" path="res://Scripts/Player/CharacterData.cs" id="2_s70ur"]
+
+[resource]
+script = ExtResource("2_s70ur")
+Name = "Hydra"
+SpriteNodeScene = ExtResource("1_s6tvo")
+PortraitLink = "res://graphics/Characters/Hydra/HydraPortrait01.png"
+metadata/_custom_type_script = "uid://cccb274wgw5w4"

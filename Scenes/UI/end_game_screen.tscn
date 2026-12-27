@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dc7namn2n5xoj"]
+
+[ext_resource type="Script" uid="uid://f6baa010npk8" path="res://Scripts/UI/EndGameScreen.cs" id="1_8hvtf"]
+[ext_resource type="Texture2D" uid="uid://de5ne2xrm1sdo" path="res://graphics/StartButton.png" id="1_f6spm"]
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_qhc5w"]
+[ext_resource type="StyleBox" uid="uid://bl80fu8sji0p1" path="res://graphics/Themes/MenuButtonStyleBox.tres" id="3_gdmh4"]
+
+[node name="EndGameScreen" type="Control" unique_id=1692201224 node_paths=PackedStringArray("_winnerLabel", "_newGameBtn", "_menuBtn")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_qhc5w")
+script = ExtResource("1_8hvtf")
+_winnerLabel = NodePath("MarginContainer/VBoxContainer/WinnerLabel")
+_newGameBtn = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Button")
+_menuBtn = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Button2")
+_newGameLink = "res://Scenes/UI/new_game_screen.tscn"
+_mainMenuLink = "res://Scenes/UI/main_menu.tscn"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=818250028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1431949460]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=672321935]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Game over!"
+
+[node name="WinnerLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=618884430]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Player _ wins!"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1246623988]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1118124402]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("3_gdmh4")
+action_mode = 0
+text = "New game"
+icon = ExtResource("1_f6spm")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2142908101]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("3_gdmh4")
+action_mode = 0
+text = "Main menu"
+icon = ExtResource("1_f6spm")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="OnPressNewGameBtn"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Button2" to="." method="OnPressMainMenuBtn"]

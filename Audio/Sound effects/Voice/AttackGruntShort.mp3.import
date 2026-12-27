@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cv777nhr6amcc"
+path="res://.godot/imported/AttackGruntShort.mp3-3b58a855f9f9df11d35f33fe6da35e34.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Voice/AttackGruntShort.mp3"
+dest_files=["res://.godot/imported/AttackGruntShort.mp3-3b58a855f9f9df11d35f33fe6da35e34.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bepi20c6r0lqf"]
+
+[ext_resource type="StyleBox" uid="uid://bl80fu8sji0p1" path="res://graphics/Themes/MenuButtonStyleBox.tres" id="1_g0nyw"]
+[ext_resource type="Theme" uid="uid://c8ski3ih6or77" path="res://graphics/Themes/UITheme.tres" id="1_s5rwg"]
+[ext_resource type="Texture2D" uid="uid://0b5hg12xo71m" path="res://graphics/UI/StartButtonFocused.png" id="2_655mw"]
+[ext_resource type="Script" uid="uid://dq8yhhmb38kd1" path="res://PlayerStates/AttackSelectionButton.cs" id="2_we0g8"]
+[ext_resource type="Texture2D" uid="uid://c6f40le07lobx" path="res://graphics/UI/MenuButton.png" id="4_655mw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_655mw"]
+texture = ExtResource("2_655mw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_we0g8"]
+texture = ExtResource("2_655mw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bntqj"]
+texture = ExtResource("2_655mw")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61aj4"]
+atlas = ExtResource("4_655mw")
+region = Rect2(0, 0, 66, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s5rwg"]
+texture = SubResource("AtlasTexture_61aj4")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pftpr"]
+atlas = ExtResource("4_655mw")
+region = Rect2(0, 20, 66, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pftpr"]
+texture = SubResource("AtlasTexture_pftpr")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[node name="AttackSelectionButton" type="Button" unique_id=1531084764]
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+theme = ExtResource("1_s5rwg")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = ExtResource("1_g0nyw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_655mw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_we0g8")
+theme_override_styles/focus = SubResource("StyleBoxTexture_bntqj")
+text = "Test"
+script = ExtResource("2_we0g8")
+_unfocusedStyle = SubResource("StyleBoxTexture_s5rwg")
+_focusedStyle = SubResource("StyleBoxTexture_pftpr")
+metadata/_custom_type_script = "uid://dq8yhhmb38kd1"

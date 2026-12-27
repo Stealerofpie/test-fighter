@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d1gfhnbsdfs0b"]
+
+[ext_resource type="Script" uid="uid://bssv7ao1ajuwe" path="res://Scripts/Effects/JumpParticles.cs" id="1_r0dlm"]
+
+[node name="JumpParticles" type="CPUParticles2D" unique_id=87452814]
+emitting = false
+amount = 50
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.72
+emission_shape = 1
+emission_sphere_radius = 2.0
+direction = Vector2(0, -1)
+spread = 50.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 25.0
+initial_velocity_max = 30.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+script = ExtResource("1_r0dlm")
+
+[connection signal="finished" from="." to="." method="OnFinished"]

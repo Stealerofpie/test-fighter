@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://bcvvg3uiiopse"]
+
+[ext_resource type="Script" uid="uid://biodtlelk2a0e" path="res://Scripts/HUD/HUD.cs" id="1_7wqu8"]
+[ext_resource type="Script" uid="uid://covhuylg4di1b" path="res://Scripts/HUD/HitContainer.cs" id="2_fqivn"]
+[ext_resource type="PackedScene" uid="uid://l4cpnnn6g5n7" path="res://Scenes/UI/hit_icon.tscn" id="3_qdh5o"]
+[ext_resource type="Script" uid="uid://bogir07juwfdv" path="res://Scripts/HUD/PlayerOneContainer.cs" id="4_cna6x"]
+[ext_resource type="Texture2D" uid="uid://e22sex54dsff" path="res://graphics/ControllerButtons.png" id="5_am52h"]
+[ext_resource type="Script" uid="uid://ecd2d5imd3ra" path="res://Scripts/UI/ButtonsTexture.cs" id="6_yttkt"]
+[ext_resource type="Texture2D" uid="uid://c87ccmyb04bd8" path="res://graphics/CooldownTexture.png" id="7_mt778"]
+[ext_resource type="Texture2D" uid="uid://bv4pa07bsnoyn" path="res://graphics/CooldownIcon.png" id="8_8km2t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvx6h"]
+atlas = ExtResource("5_am52h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5fhm"]
+atlas = ExtResource("5_am52h")
+region = Rect2(16, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3hvu"]
+atlas = ExtResource("5_am52h")
+region = Rect2(32, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbsp5"]
+atlas = ExtResource("5_am52h")
+region = Rect2(48, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7spu"]
+atlas = ExtResource("5_am52h")
+region = Rect2(64, 0, 16, 0)
+
+[node name="HUD" type="Control" unique_id=1486539859 node_paths=PackedStringArray("_cooldownTop", "_cooldownRight", "_cooldownBottom", "_cooldownLeft", "_hitContainer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7wqu8")
+_cooldownTop = NodePath("MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsTop/CooldownTop")
+_cooldownRight = NodePath("MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsRight/CooldownRight")
+_cooldownBottom = NodePath("MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsBottom/CooldownBottom")
+_cooldownLeft = NodePath("MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsLeft/CooldownLeft")
+_hitContainer = NodePath("MarginContainer/VBoxContainer/HitContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1803796486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2136727041]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 1
+
+[node name="HitContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1625838637]
+layout_mode = 2
+script = ExtResource("2_fqivn")
+_hitIconScene = ExtResource("3_qdh5o")
+
+[node name="PlayerOneContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=268162711 node_paths=PackedStringArray("_HUD")]
+layout_mode = 2
+script = ExtResource("4_cna6x")
+_HUD = NodePath("../../..")
+
+[node name="ButtonsTexture" type="TextureRect" parent="MarginContainer/VBoxContainer/PlayerOneContainer" unique_id=245520953 node_paths=PackedStringArray("_cooldownSweep")]
+layout_mode = 2
+texture = SubResource("AtlasTexture_xvx6h")
+script = ExtResource("6_yttkt")
+_cooldownSweep = NodePath("CooldownSweep")
+
+[node name="CooldownSweep" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsTexture" unique_id=1761636409]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+texture_progress = ExtResource("7_mt778")
+
+[node name="ButtonsTop" type="TextureRect" parent="MarginContainer/VBoxContainer/PlayerOneContainer" unique_id=906964293]
+visible = false
+layout_mode = 2
+texture = SubResource("AtlasTexture_f5fhm")
+
+[node name="CooldownTop" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsTop" unique_id=2069741944]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_right = 10.0
+offset_bottom = 5.0
+fill_mode = 5
+texture_progress = ExtResource("8_8km2t")
+
+[node name="ButtonsRight" type="TextureRect" parent="MarginContainer/VBoxContainer/PlayerOneContainer" unique_id=1033693794]
+visible = false
+layout_mode = 2
+texture = SubResource("AtlasTexture_i3hvu")
+
+[node name="CooldownRight" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsRight" unique_id=1027477780]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = 16.0
+offset_bottom = 10.0
+fill_mode = 5
+texture_progress = ExtResource("8_8km2t")
+
+[node name="ButtonsBottom" type="TextureRect" parent="MarginContainer/VBoxContainer/PlayerOneContainer" unique_id=1782319649]
+visible = false
+layout_mode = 2
+texture = SubResource("AtlasTexture_qbsp5")
+
+[node name="CooldownBottom" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsBottom" unique_id=908299941]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 11.0
+offset_right = 10.0
+offset_bottom = 16.0
+fill_mode = 5
+texture_progress = ExtResource("8_8km2t")
+
+[node name="ButtonsLeft" type="TextureRect" parent="MarginContainer/VBoxContainer/PlayerOneContainer" unique_id=1390227693]
+visible = false
+layout_mode = 2
+texture = SubResource("AtlasTexture_o7spu")
+
+[node name="CooldownLeft" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/PlayerOneContainer/ButtonsLeft" unique_id=712158822]
+visible = false
+layout_mode = 0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 10.0
+fill_mode = 5
+texture_progress = ExtResource("8_8km2t")

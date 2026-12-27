@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://dm4f3cuxt4dq6"]
+
+[ext_resource type="Script" uid="uid://cccb274wgw5w4" path="res://Scripts/Player/CharacterData.cs" id="1_63qaj"]
+[ext_resource type="PackedScene" uid="uid://dfn363flpeeoq" path="res://Scenes/World/Characters/Tardigrade/TardigradeSpriteNode.tscn" id="1_g3qqb"]
+
+[resource]
+script = ExtResource("1_63qaj")
+Name = "Tardigrade"
+SpriteNodeScene = ExtResource("1_g3qqb")
+PortraitLink = "res://graphics/Characters/Tardigrade/TardigradePortrait.png"
+metadata/_custom_type_script = "uid://cccb274wgw5w4"

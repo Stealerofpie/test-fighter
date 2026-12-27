@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://q68cq0gvo35y"]
+
+[ext_resource type="Texture2D" uid="uid://bm5eewlstbrro" path="res://graphics/Abilities/Arrow.png" id="1_bkcq5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvx6h"]
+size = Vector2(5.5, 2)
+
+[node name="Arrow" type="Node2D" unique_id=1396149167]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744474152]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bkcq5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=62108074]
+collision_layer = 40
+collision_mask = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=484653583]
+position = Vector2(-1.75, 0)
+shape = SubResource("RectangleShape2D_xvx6h")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=829781329]
+position = Vector2(4, 0)
+emission_shape = 1
+emission_sphere_radius = 2.0
+gravity = Vector2(0, 0)

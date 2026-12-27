@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dc2mknx7i7ui"]
+
+[ext_resource type="Texture2D" uid="uid://c8waacrbgh2mq" path="res://graphics/Effects/SmokeParticle.png" id="1_0hm24"]
+[ext_resource type="Script" uid="uid://bwqp2ae3x6k8d" path="res://Effects/SmokeCloud.cs" id="2_gcagp"]
+
+[sub_resource type="Curve" id="Curve_gcagp"]
+_limits = [0.08988774, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.08988774), 0.0, 0.0, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_op7ga"]
+offsets = PackedFloat32Array(0, 0.6111111, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="SmokeCloud" type="CPUParticles2D" unique_id=584892161]
+emitting = false
+amount = 128
+texture = ExtResource("1_0hm24")
+one_shot = true
+preprocess = 0.4
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 20.0
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 30)
+initial_velocity_min = 10.0
+initial_velocity_max = 59.41
+radial_accel_max = 10.0
+angle_max = 180.0
+scale_amount_curve = SubResource("Curve_gcagp")
+color_ramp = SubResource("Gradient_op7ga")
+script = ExtResource("2_gcagp")

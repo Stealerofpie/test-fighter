@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bipyxcxwv5sp3"
+path="res://.godot/imported/NegativeSound.mp3-9ae8092dbb519cc75abcb2e90754eede.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Other/NegativeSound.mp3"
+dest_files=["res://.godot/imported/NegativeSound.mp3-9ae8092dbb519cc75abcb2e90754eede.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
