@@ -3,7 +3,9 @@
 ## Overview
 
 A 1v1 local multiplayer game
+
 A fun fighter where each round you choose your abilities and bind them to the controller.
+
 Choose between 3 characters \(more may be added later\) and replace their starting abilities as the rounds go on.
 
 ## Gameplay
