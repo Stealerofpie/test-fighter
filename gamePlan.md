@@ -14,29 +14,29 @@ Before rounds you select your abilities to add to your collection then you bind 
 Roguelike style where items can be selected in between rounds to help  
 
 ## Levels
-Each world type will be the same main background but with different platform configurations \(e.g. forest background with trees etc and you would play x rounds here for the whole game but with platforms in different places and maybe differing foreground graphics\)
-Level editor may be added later.
+Each world type will be the same main background but with different platform configurations \(e.g. forest background with trees etc and you would play x rounds here for the whole game but with platforms in different places and maybe differing foreground graphics\)  
+Level editor may be added later.  
 
 ## Theme - Micro Melee / Fracas Infinity
-Choose a micro-organism, each will have several starting moves but you can choose to absorb certain ‘spores’ at the end of each round which will give abilities \(rogue-like mode\)
-Each organism has their own set to choose from but there will be some abilities that work for all characters.
+Choose a micro-organism, each will have several starting moves but you can choose to absorb certain ‘spores’ at the end of each round which will give abilities \(rogue-like mode\)  
+Each organism has their own set to choose from but there will be some abilities that work for all characters.  
 
 ### Tardigrade - close combat wrestler
-Bite - melee attack
-Grapple - hold opponent for a moment, opponents cooldowns don’t recover while grappled but tardigrade's does
-Tackle - lunge forward and grapple opponent (or use to get away to escape)
-Slam - throw opponent to the ground, may stun or put them into fallen state
-Trip - sweep the legs, fallen opponent
-Roll - roll around quickly but can’t attack
-Curl up - defensive mode, reflects ranged attacks
+Bite - melee attack  
+Grapple - hold opponent for a moment, opponents cooldowns don’t recover while grappled but tardigrade's does  
+Tackle - lunge forward and grapple opponent (or use to get away to escape)  
+Slam - throw opponent to the ground, may stun or put them into fallen state  
+Trip - sweep the legs, fallen opponent  
+Roll - roll around quickly but can’t attack  
+Curl up - defensive mode, reflects ranged attacks  
 
 ### Hydra - mid range fighter
-Lash - strikes far forward with its tentacles
-Bind - target stuck in place
-Trip - grab and take the ankles from opponent making them fall
-Flick - knock opponent back to keep distance
-Helicopter - launch upwards with spinning attack
-Chainsaw - drag self along the ground with tentacles like a wheel damaging opponent
+Lash - strikes far forward with its tentacles  
+Bind - target stuck in place  
+Trip - grab and take the ankles from opponent making them fall  
+Flick - knock opponent back to keep distance  
+Helicopter - launch upwards with spinning attack  
+Chainsaw - drag self along the ground with tentacles like a wheel damaging opponent  
 
 ### Bacteriophage - highly mobile with dashing attacks and traps
 Inject - land on top of opponent and grab with legs to inject DNA with below effects:
@@ -47,74 +47,74 @@ Inject - land on top of opponent and grab with legs to inject DNA with below eff
 - randomise button position
 - next hit does extra damage
 - leave a trail behind that opponent can't touch
-Fly - fly lunar lander style
-Wall climb - climb walls or hang upside-down under platforms (consider removing jump and replacing with like a grapple)
-DNA trap - similar to injecting DNA but a trap that is activated on touching or remotely detonated
+Fly - fly lunar lander style  
+Wall climb - climb walls or hang upside-down under platforms (consider removing jump and replacing with like a grapple)  
+DNA trap - similar to injecting DNA but a trap that is activated on touching or remotely detonated  
 
 ### General
 #### Melee strikes
-Jab \(short melee punches that can be made in quick succession - get close and blast a few rapidly - no knockback or stifle effects\)
-Kick \(long horizontal knockback\)
-Uppercut \(very high knockback\)
-Headbutt \(knockdown\)
-Thorns \(auto melee damage for burst\)
-Growing strike \(starts very short range but increases with each hit over course of round / rounds\)
-Weapon you tap to recharge?
-AOE blast \(emit flames or something in a sphere around you\)
+Jab \(short melee punches that can be made in quick succession - get close and blast a few rapidly - no knockback or stifle effects\)  
+Kick \(long horizontal knockback\)  
+Uppercut \(very high knockback\)  
+Headbutt \(knockdown\)  
+Thorns \(auto melee damage for burst\)  
+Growing strike \(starts very short range but increases with each hit over course of round / rounds\)  
+Weapon you tap to recharge?  
+AOE blast \(emit flames or something in a sphere around you\)  
 
 #### Ranged attacks
-Shoot \(projectile moves in a straight line\)
-Arrow \(fire an arrow over an arc - pullback and aim\)
-Flying headbutt - surge forward headfirst damaging opponents along the way, hold down to charge a longer surge?
-Lay trap \(damage / ensare / slow / knock etc\)
-Remote trap \(trap as above but remotely activated by player with same button\)
-Harpoon \(think Scorpion in MK - could have tap button to reel in and potential to get stuck\)
-Spear \(or other projectile - thrown and picked up to use again instead of CD - if hit it lodges in opponent offering a hit until dislodged by other damage i.e. hit with spear then the next combat interaction will start with one hit already there\)
-Flamethrower \(temporary fire burns any who touch\)
-Fire a cannister that causes the opponent to leave a trail of something harmful \(acid?\) behind them, so that if they retreat they will be damaged
-Robot Kiwi - deploy a robot kiwi to fight for you, you are frozen and vulnerable while you control it, use it to try and peck opponent, limited life span
+Shoot \(projectile moves in a straight line\)  
+Arrow \(fire an arrow over an arc - pullback and aim\)  
+Flying headbutt - surge forward headfirst damaging opponents along the way, hold down to charge a longer surge?  
+Lay trap \(damage / ensare / slow / knock etc\)  
+Remote trap \(trap as above but remotely activated by player with same button\)  
+Harpoon \(think Scorpion in MK - could have tap button to reel in and potential to get stuck\)  
+Spear \(or other projectile - thrown and picked up to use again instead of CD - if hit it lodges in opponent offering a hit until dislodged by other damage i.e. hit with spear then the next combat interaction will start with one hit already there\)  
+Flamethrower \(temporary fire burns any who touch\)  
+Fire a cannister that causes the opponent to leave a trail of something harmful \(acid?\) behind them, so that if they retreat they will be damaged  
+Robot Kiwi - deploy a robot kiwi to fight for you, you are frozen and vulnerable while you control it, use it to try and peck opponent, limited life span  
 
 #### Movement
-Dash \(quick but short distance\)
-Double jump \(like the first jump - goes further than dash - binds to existing jump key\)
-Teleport \(move in one direction a long distance\)
-Dodge \(unhittable for a moment\)
-Ninja rope \(probably not\) / grappling hook
-Swap \(positions with other player\)
-Tether \(temporarily tie yourself to opponent so they can’t run away - but neither can you\! - might be elastic?\)
+Dash \(quick but short distance\)  
+Double jump \(like the first jump - goes further than dash - binds to existing jump key\)  
+Teleport \(move in one direction a long distance\)  
+Dodge \(unhittable for a moment\)  
+Ninja rope \(probably not\) / grappling hook  
+Swap \(positions with other player\)  
+Tether \(temporarily tie yourself to opponent so they can’t run away - but neither can you\! - might be elastic?\)  
 
 ### Ability
-Shield \(directional, control with R stick? breaks on impact and cooldown starts?\)
-Parry
-Bubble shield \(temp immunity\)
-Clone \(split into two identical, close moves mirrored to input but no damage\)
-Rage \(activate to temporarily do double damage\)
-Force push \(repel opponent, no damage\)
-Ability that resets other cooldowns \(maybe just use it or maybe hit opponent to work?\)
-Reflector \(projectiles\)
-Pocket sand \(blind nearby opponent\)
-Gravity pull \(attract nearby opponent / objects\)
-Invisibility \(temporary invis, possibly some indicator like footsteps?\)
-Smoke bomb - can’t see, reduces hit chance?
-Sneezing powder - blow powder onto opponent, they will randomly sneeze for a bit, which interrupts their movement and actions
-Summon - a familiar will fight for you for a short period
+Shield \(directional, control with R stick? breaks on impact and cooldown starts?\)  
+Parry  
+Bubble shield \(temp immunity\)  
+Clone \(split into two identical, close moves mirrored to input but no damage\)  
+Rage \(activate to temporarily do double damage\)  
+Force push \(repel opponent, no damage\)  
+Ability that resets other cooldowns \(maybe just use it or maybe hit opponent to work?\)  
+Reflector \(projectiles\)  
+Pocket sand \(blind nearby opponent\)  
+Gravity pull \(attract nearby opponent / objects\)  
+Invisibility \(temporary invis, possibly some indicator like footsteps?\)  
+Smoke bomb - can’t see, reduces hit chance?  
+Sneezing powder - blow powder onto opponent, they will randomly sneeze for a bit, which interrupts their movement and actions  
+Summon - a familiar will fight for you for a short period  
 
 ## Items
-Items are not picked up in-game, they are chosen at start of combat and added after x rounds. Items are a modifier for the player or existing abilities \(e.g. health or increase range etc\). They are general and not character specific.
+Items are not picked up in-game, they are chosen at start of combat and added after x rounds. Items are a modifier for the player or existing abilities \(e.g. health or increase range etc\). They are general and not character specific.  
 
 ### Player
-- Survive another hit
-- Hits regenerate over time / striking opponent
-- Increased move speed
+- Survive another hit  
+- Hits regenerate over time / striking opponent  
+- Increased move speed  
 
 ### Abilities
-- Additional damage \(every x strike does additional damage\)
-- Reduced cooldown for abilities
-- Longer range
-- Faster attacks?
-- Inflict ‘slow’ on opponents
-- Attacks have a chance to stun
-- Hits over course of round build up an attack
+- Additional damage \(every x strike does additional damage\)  
+- Reduced cooldown for abilities  
+- Longer range  
+- Faster attacks?  
+- Inflict ‘slow’ on opponents  
+- Attacks have a chance to stun  
+- Hits over course of round build up an attack  
 
 ## To do
 ### Gameplay
