@@ -9,9 +9,9 @@ A fun fighter where each round you choose your abilities and bind them to the co
 Choose between 3 characters \(more may be added later\) and replace their starting abilities as the rounds go on.
 
 ## Gameplay
-Winning rounds: string several attacks together within a certain time between attacks to win a round.
-Before rounds you select your abilities to add to your collection then you bind them to your character. Each round you choose a new ability to add to your collection.
-Roguelike style where items can be selected in between rounds to help
+Winning rounds: string several attacks together within a certain time between attacks to win a round.  
+Before rounds you select your abilities to add to your collection then you bind them to your character. Each round you choose a new ability to add to your collection.  
+Roguelike style where items can be selected in between rounds to help  
 
 ## Levels
 Each world type will be the same main background but with different platform configurations \(e.g. forest background with trees etc and you would play x rounds here for the whole game but with platforms in different places and maybe differing foreground graphics\)
